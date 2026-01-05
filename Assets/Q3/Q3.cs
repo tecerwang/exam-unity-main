@@ -22,14 +22,87 @@ using Random = UnityEngine.Random;
 4. 对错误进行捕获并打印输出
 */
 
-public class Q3 : MonoBehaviour
+public class Q3 : UnityEngine.MonoBehaviour
 {
+    private CancellationTokenSource cts = new CancellationTokenSource();
+    private SemaphoreSlim semaphore = new SemaphoreSlim(3, 3);
+    private const int timeoutMs = 3000;
     public async void OnStartBtnClick()
     {
-        // TODO: 请在此处开始作答
+        try
+        {
+            var configFiles = await LoadConfig();
+
+            cts.Token.ThrowIfCancellationRequested();
+
+            foreach (var file in configFiles)
+            {
+                cts.Token.ThrowIfCancellationRequested();
+                await semaphore.WaitAsync(timeoutMs, cts.Token);
+                // 由于 Random.value 只能在主线程调用，所以不能使用 Parallel 或者 Task.Run 来并行执行，否则会切换线程
+                _ = FileDownloadTask(file, cts.Token , () => semaphore.Release());
+            }
+
+            cts.Token.ThrowIfCancellationRequested();
+            await InitSystem();
+        }
+        catch(OperationCanceledException)
+        {
+            Debug.LogError("APP QUIT!!");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[OnStartBtnClick] error: {ex.Message}");
+        }
     }
 
-#region 以下是辅助测试题而写的一些 mock 函数，请勿修改w
+    async Task FileDownloadTask(string file, CancellationToken cancellationToken, Action onComplete)
+    {
+        const int retryLimit = 3;
+        for (int i = 0; i < retryLimit; i++)
+        {
+            // 防止闭包问题
+            int retryTime = i + 1;
+            try
+            {
+                var loadFileTask = LoadFile(file);
+                var completedTask = await Task.WhenAny(loadFileTask, Task.Delay(timeoutMs, cancellationToken));
+                // 如果完成的任务是文件加载任务，则文件加载成功
+                if (completedTask == loadFileTask)
+                {
+                    await loadFileTask;
+                    Debug.Log($"[FileDownloadTask] {file} completed, after attempt {retryTime} times");
+                    break;
+                }
+                else
+                {
+                    throw new Exception($"[FileDownloadTask] {file} timeout");
+                }
+            }
+            // 抛到外面统一处理
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[FileDownloadTask] {file} error, attempt {retryTime} times: {ex.Message}");
+            }
+        }
+        onComplete?.Invoke();
+    }
+
+    private void OnApplicationQuit()
+    {
+        cts.Cancel();
+    }
+
+    private void OnDestroy()
+    {
+        cts.Cancel();
+    }
+
+    #region 以下是辅助测试题而写的一些 mock 函数，请勿修改
     /// <summary>
     /// 加载配置文件
     /// </summary>

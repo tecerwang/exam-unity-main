@@ -31,4 +31,9 @@ public class Q2 : MonoBehaviour
     {
         // TODO: 请在此处开始作答
     }
+
+    public void ScaleAnim(Transform trans)
+    { 
+        
+    }
 }
