@@ -167,6 +167,108 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 600459423}
+  touchDownCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.9020996
+      inSlope: 0.34122685
+      outSlope: 0.34122685
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.58480406
+    - serializedVersion: 3
+      time: 0.07916998
+      value: 0.9113528
+      inSlope: -1.4101288
+      outSlope: -1.4101288
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.26408347
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.16811773
+      value: 0.85992986
+      inSlope: 0.01763213
+      outSlope: 0.01763213
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.6369082
+    - serializedVersion: 3
+      time: 0.33077687
+      value: 0.9393795
+      inSlope: -1.3194735
+      outSlope: -1.3194735
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.038935978
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0.5513751
+      outSlope: 0.5513751
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.045637477
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  touchUpCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.80133057
+      inSlope: 0.56986535
+      outSlope: 0.56986535
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.08591205
+    - serializedVersion: 3
+      time: 0.7122376
+      value: 1.0226489
+      inSlope: -0.7963261
+      outSlope: -0.7963261
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.07243091
+    - serializedVersion: 3
+      time: 0.8126853
+      value: 0.94191355
+      inSlope: 0.2550735
+      outSlope: 0.2550735
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.18416446
+    - serializedVersion: 3
+      time: 0.932129
+      value: 1.0382736
+      inSlope: -0.0018257155
+      outSlope: -0.0018257155
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.22653279
+      outWeight: 0.7405768
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: -1.0332406
+      outSlope: -1.0332406
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.6763636
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &239417072
 GameObject:
   m_ObjectHideFlags: 0
@@ -598,8 +700,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 81724846}
-        m_TargetAssemblyTypeName: Q3, Assembly-CSharp
-        m_MethodName: OnTouchUpBtnClick
+        m_TargetAssemblyTypeName: Q2, Assembly-CSharp
+        m_MethodName: OnTouchDownBtnClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1060,8 +1162,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 81724846}
-        m_TargetAssemblyTypeName: Q3, Assembly-CSharp
-        m_MethodName: OnTouchDownBtnClick
+        m_TargetAssemblyTypeName: Q2, Assembly-CSharp
+        m_MethodName: OnTouchUpBtnClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
